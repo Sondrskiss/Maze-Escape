@@ -1,0 +1,247 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #eef4fb;
+    color: #1f2937;
+}
+
+.page-header {
+    text-align: center;
+    background-color: #1d3557;
+    color: white;
+    padding: 24px 16px;
+}
+
+.page-header h1 {
+    margin: 0 0 8px 0;
+}
+
+.page-header p {
+    margin: 0;
+}
+
+.container {
+    width: min(900px, 95%);
+    margin: 24px auto;
+}
+
+.game-window-wrap {
+    width: min(1100px, 96%);
+    margin: 20px auto;
+}
+
+.card {
+    background-color: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.form-row {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.form-row input,
+.form-row select {
+    padding: 10px;
+    border: 1px solid #bcc7d3;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+fieldset {
+    border: 1px solid #cfd8e3;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    padding: 14px;
+}
+
+legend {
+    font-weight: bold;
+    padding: 0 6px;
+}
+
+.option-line {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+button {
+    padding: 10px 14px;
+    border: none;
+    border-radius: 8px;
+    background-color: #457b9d;
+    color: white;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+button:hover {
+    background-color: #355f79;
+}
+
+.preview-box {
+    margin-top: 18px;
+    background-color: #eef5ff;
+    border-radius: 10px;
+    padding: 14px;
+}
+
+.stats-grid {
+    display: grid;
+    gap: 12px;
+}
+
+.game-stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.stat-box {
+    background-color: #edf2f7;
+    border-radius: 8px;
+    padding: 12px;
+}
+
+.label {
+    display: block;
+    font-size: 0.85rem;
+    color: #4b5563;
+    margin-bottom: 4px;
+}
+
+.board-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 16px;
+}
+
+.maze-board {
+    display: grid;
+    gap: 2px;
+    justify-content: center;
+    background-color: #dbe4ee;
+    padding: 8px;
+    border-radius: 12px;
+}
+
+.maze-cell {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    font-size: 1.1rem;
+    font-weight: bold;
+    user-select: none;
+}
+
+.wall {
+    background-color: #334155;
+}
+
+.path {
+    background-color: #f8fafc;
+}
+
+.start {
+    background-color: #bbf7d0;
+}
+
+.exit {
+    background-color: #fde68a;
+}
+
+.player {
+    background-color: #93c5fd;
+}
+
+.trap {
+    background-color: #fecaca;
+}
+
+.hint {
+    outline: 3px solid #a855f7;
+}
+
+.message-area {
+    min-height: 70px;
+    background: #0f172a;
+    color: #e5eefc;
+    border-radius: 10px;
+    padding: 14px;
+    white-space: pre-line;
+}
+
+.log-area {
+    min-height: 120px;
+    max-height: 240px;
+    overflow-y: auto;
+    background: #111827;
+    color: #f9fafb;
+    border-radius: 10px;
+    padding: 14px;
+    white-space: pre-line;
+}
+
+.log-entry {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+}
+
+.page-footer {
+    text-align: center;
+    padding: 18px;
+    background-color: #1d3557;
+    color: white;
+    margin-top: 24px;
+}
+
+@media (max-width: 800px) {
+    .game-stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .maze-cell {
+        width: 24px;
+        height: 24px;
+        font-size: 0.85rem;
+    }
+}
+
+/* Traps that are visible if Hint is enabled */
+.trap-warning {
+    box-shadow: inset 0 0 8px rgba(255, 0, 0, 0.5);
+}
+
+/* THEMES */
+
+/* Jungle Theme */
+.theme-jungle { background-color: #2e5c31; }
+.theme-jungle .wall { background-color: #123514; }
+.theme-jungle .path { background-color: #a8d5aa; }
+
+/* Space Theme */
+.theme-space { background-color: #0b0f19; }
+.theme-space .wall { background-color: #3b0764; border: 1px solid #c084fc; }
+.theme-space .path { background-color: #1e293b; }
+.theme-space .player { background-color: #22d3ee; box-shadow: 0 0 10px #22d3ee; }
+.theme-space .exit { background-color: #fde047; box-shadow: 0 0 10px #fde047; }
+
+/* Castle Theme */
+.theme-castle { background-color: #4b5563; }
+.theme-castle .wall { background-color: #1f2937; background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, #374151 10px, #374151 20px); }
+.theme-castle .path { background-color: #9ca3af; }
